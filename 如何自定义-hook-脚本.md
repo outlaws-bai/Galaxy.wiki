@@ -1,6 +1,6 @@
 > 需要一定的编程能力，java/python/js。
 >
-> 不了解Http Hook的原理，请先阅读 [Http Hook](https://github.com/outlaws-bai/Galaxy/blob/main/docs/HttpHook.md) 。
+> 不了解Http Hook的原理，请先阅读 [Http Hook](https://github.com/outlaws-bai/Galaxy/wiki/%E5%8A%9F%E8%83%BD%E8%AF%A6%E8%A7%A3#http-hook) 。
 
 这个[靶场](https://github.com/outlaws-bai/GalaxyDemo)实现了常见的一些加解密逻辑，对应的hook脚本在示例中都有，可以体验一下，也可以尝试写对应的hook脚本，与内置示例对照增加熟练度。
 
@@ -74,7 +74,7 @@ log.info("request: {}", request)
 运行中的日志会发送到两个地方：
 
 1. `Burp -> Extensions -> Galaxy -> Output/Errors` （仅显示部分）
-2. [WorkDir](https://github.com/outlaws-bai/Galaxy/blob/main/docs/Basic.md#work-dir) / run.log
+2. [WorkDir](https://github.com/outlaws-bai/Galaxy/wiki/%E5%9F%BA%E7%A1%80%E8%83%BD%E5%8A%9B%E8%A7%A3%E9%87%8A#%E5%B7%A5%E4%BD%9C%E8%B7%AF%E5%BE%84) / run.log
 
 # 常用函数
 
