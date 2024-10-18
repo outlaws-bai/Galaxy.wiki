@@ -134,7 +134,8 @@ request.getBody() -> String
 ```
 
 ```java
-request.setContent(byte[] content) -> content
+request.setContent(byte[] content) -> void
+request.setBody(String body) -> void
 ```
 
 ### Response
@@ -169,7 +170,8 @@ response.getBody() -> String
 ```
 
 ```java
-response.setContent(byte[] content) -> content
+response.setContent(byte[] content) -> void
+response.setContent(String body) -> void
 ```
 
 ### Headers/Query
@@ -197,8 +199,6 @@ headers.remove("Host") => {}
 ### CodeUtil
 
 > hex、base64编码工具类。[CodeUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/CodeUtil.java)
->
-> 在python中可以使用自带库。
 
 base64
 
@@ -219,8 +219,6 @@ CodeUtil.hexEncodeToString(byte[] data) -> String
 ### FactorUtil
 
 > 因子工具类。[FactorUtil](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/FactorUtil.java)
->
-> 在python中可以使用自带库。
 
 生成uuid
 
@@ -243,19 +241,17 @@ FactorUtil.currentDate()
 ### JsonUtil
 
 > json解析工具类。[JsonUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/JsonUtil.java)
->
-> 在python中可以使用自带库
 
 json字符串转Map或者说dict
 
 ```java
-JsonUtil.jsonStrToMap(String jsonStr) -> Map
+JsonUtil.jsonStrToMap(String jsonStr) -> Map<?, ?>
 ```
 
 json字符串转List
 
 ```java
-JsonUtil.jsonStrToList(String jsonStr) -> List
+JsonUtil.jsonStrToList(String jsonStr) -> List<?>
 ```
 
 对象转json字符串
@@ -267,8 +263,6 @@ JsonUtil.toJsonStr(Object obj) -> String
 ### CryptoUtil
 
 > 加解密工具类。[CryptoUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/CryptoUtil.java)
->
-> 不建议利用脚本中的语言去引入本地的加解密依赖，这样可能会导致兼容问题。
 >
 > 项目中加解密使用java中的bouncycastle，具体的transformation可查询官方文档
 
@@ -295,11 +289,11 @@ CryptoUtil.rsaDecrypt(byte[] data, byte[] privateKey) -> byte[]
 SM2加密/解密
 
 ```java
-CryptoUtil.sm2Encrypt(byte[] data, byte[] publicKey) -> byte[]
+CryptoUtil.sm2Encrypt(String mode, byte[] data, byte[] publicKey) -> byte[]
 ```
 
 ```java
-CryptoUtil.sm2Decrypt(byte[] data, byte[] privateKey) -> byte[]
+CryptoUtil.sm2Decrypt(String mode, byte[] data, byte[] privateKey) -> byte[]
 ```
 
 SM4加密/解密
