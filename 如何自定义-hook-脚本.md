@@ -1,5 +1,3 @@
-# 自定义 hook 脚本
-
 > 需要一定的编程能力，java/python/js。
 >
 > 不了解Http Hook的原理，请先阅读 [Http Hook](https://github.com/outlaws-bai/Galaxy/blob/main/docs/HttpHook.md) 。
@@ -12,7 +10,7 @@
 2. 解密该数据（用项目内置加解密工具类 or jsrpc/frida调用游览器/客户端中的加解密函数）。
 3. 修改请求/响应对象。
 
-## 示例
+# 示例拆解
 
 我们以靶场中的aes+rsa为例。启用方式见 https://github.com/outlaws-bai/GalaxyDemo
 
@@ -63,9 +61,9 @@
 
 ![hook](https://raw.githubusercontent.com/outlaws-bai/picture/main/img/hook.gif)
 
-## 测试
+# 测试
 
-当启动服务后，会在任意请求/响应编辑器中绑定Encrypt/Decrypt按钮，可以用于测试。
+当启动服务后，会在任意请求/响应编辑器中绑定Encrypt/Decrypt按钮，可以用于测试 hook 脚本是否正确
 
 同时在脚本中你可以使用log对象打印日志，来判断代码逻辑是否正确。
 
@@ -78,13 +76,13 @@ log.info("request: {}", request)
 1. `Burp -> Extensions -> Galaxy -> Output/Errors` （仅显示部分）
 2. [WorkDir](https://github.com/outlaws-bai/Galaxy/blob/main/docs/Basic.md#work-dir) / run.log
 
-## 常用函数
+# 常用函数
 
 > 推荐点击链接阅读代码，也可以在代码编辑器中输入指定按键查看可用函数。
 
-### DataObjects
+## DataObjects
 
-#### Request
+### Request
 
 > HTTP请求。 [Request.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/models/Request.java)
 
@@ -139,7 +137,7 @@ request.getBody() -> String
 request.setContent(byte[] content) -> content
 ```
 
-#### Response
+### Response
 
 > HTTP响应。 [Response.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/models/Response.java)
 
@@ -174,7 +172,7 @@ response.getBody() -> String
 response.setContent(byte[] content) -> content
 ```
 
-#### Headers/Query
+### Headers/Query
 
 > 请求头或者Query对象，均继承自Map\<String, List\<String\>\>。
 
@@ -194,9 +192,9 @@ headers.put("Host", "192.168.1.4") => {"Host": ["192.168.1.4"]}
 headers.remove("Host") => {}
 ```
 
-### Utils
+## Utils
 
-#### CodeUtil
+### CodeUtil
 
 > hex、base64编码工具类。[CodeUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/CodeUtil.java)
 >
@@ -218,7 +216,7 @@ CodeUtil.hexEncode(byte[] data) -> byte[]
 CodeUtil.hexEncodeToString(byte[] data) -> String
 ```
 
-#### FactorUtil
+### FactorUtil
 
 > 因子工具类。[FactorUtil](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/FactorUtil.java)
 >
@@ -242,7 +240,7 @@ FactorUtil.randomString(int length)
 FactorUtil.currentDate()
 ```
 
-#### JsonUtil
+### JsonUtil
 
 > json解析工具类。[JsonUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/JsonUtil.java)
 >
@@ -266,7 +264,7 @@ JsonUtil.jsonStrToList(String jsonStr) -> List
 JsonUtil.toJsonStr(Object obj) -> String
 ```
 
-#### CryptoUtil
+### CryptoUtil
 
 > 加解密工具类。[CryptoUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/CryptoUtil.java)
 >
@@ -314,7 +312,7 @@ CryptoUtil.sm4Encrypt(String transformation, byte[] data, byte[] secret, Map<Str
 CryptoUtil.sm4Decrypt(String transformation, byte[] data, byte[] secret, Map<String, Object> params) -> byte[]
 ```
 
-#### HashUtil
+### HashUtil
 
 > hash计算工具类。[HashUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/HashUtil.java)
 >
@@ -326,7 +324,7 @@ HashUtil.calcToHex(String algorithm, byte[] data) -> String
 HashUtil.calcToBase64(String algorithm, byte[] data) -> String
 ```
 
-#### MacUtil
+### MacUtil
 
 > mac计算工具类。[MacUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/MacUtil.java)
 >
