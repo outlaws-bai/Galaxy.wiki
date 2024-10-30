@@ -72,6 +72,10 @@ console.log(hash.toString()); // 4c2a8fe7eaf24721cc7a9f0175115bd4
 from java.org.m2sec.xxx import xxx
 ```
 
+# 国密算法无法使用 or PKCS7 不支持
+
+[不要使用 orcale JDK/JRE 启动 Burp](https://github.com/outlaws-bai/Galaxy/wiki/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%94%A8-orcale-JDK-or-JRE-%E5%90%AF%E5%8A%A8-Burp)
+
 # 关于包大小的问题
 
 项目原生 + 必须的依赖库大小为 7M 出头，某些 jar 包较大是因其可选 hook 需要的依赖项较大
