@@ -61,4 +61,6 @@ https://github.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/out
 
 https://xz.aliyun.com/t/15252
 
-**联动 frida...**：其实和 jsrpc 类似，需要将这些工具的能力转换为 http 服务，然后在 hook 脚本中利用内置的 http 客户端去请求来联动
+**联动 frida...**：其实和 jsrpc 类似，需要将这些工具的能力转换为 http 服务，然后在 hook 脚本中利用内置的 http 客户端去请求来联动，客户端可看下方代码
+
+https://github.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/outer/HttpClient.java
