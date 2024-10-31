@@ -40,3 +40,7 @@ sys.path.append("xxx/venv/lib/python2.7/site-packages")
 # 国密算法无法使用 or PKCS7 不支持
 
 [不要使用 orcale JDK/JRE 启动 Burp](https://github.com/outlaws-bai/Galaxy/wiki/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%94%A8-orcale-JDK-or-JRE-%E5%90%AF%E5%8A%A8-Burp)
+
+# 我必须使用 jython 的方式，但项目内置的加解密算法不够用
+
+你可以用 java 实现你需要的加解密算法，打成 jar 包后，放在Java environment(`Settings -> Extensions`)配置的文件夹内，就可以在 jython 的 hook 方式中引入
