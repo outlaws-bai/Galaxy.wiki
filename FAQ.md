@@ -43,4 +43,6 @@ sys.path.append("xxx/venv/lib/python2.7/site-packages")
 
 # 我必须使用 jython 的方式，但项目内置的加解密算法不够用
 
-你可以用 java 实现你需要的加解密算法，打成 jar 包后，放在Java environment(`Settings -> Extensions`)配置的文件夹内，就可以在 jython 的 hook 方式中引入
+1. 你可以直接修改本项目的源代码，自行打包
+
+2. 也可以用 java 实现你需要的加解密算法，打成 jar 包后，放在Java environment(`Settings -> Extensions`)配置的文件夹内，就可以在 jython 的 hook 方式中引入其中的类
