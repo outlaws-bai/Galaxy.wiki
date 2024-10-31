@@ -5,7 +5,7 @@
 
 # 安装后编辑器内注释乱码问题
 
-1. Burp 增加启动参数 file.encoding=utf-8
+1. Burp 增加启动参数 -Dfile.encoding=utf-8
 2. 删除 [work dir](https://github.com/outlaws-bai/Galaxy/blob/main/docs/Basic.md#work-dir) 后在 Burp 重新导入插件
 
 # hook方式显示不全
@@ -20,7 +20,7 @@
 
 # jython hooker 怎样载入三方包
 
-> python 的 hook 方式来源于 jython的跨语言支持，因此如果需要使用三方包，该三方包必须能通过 jython 解释及运行（jython 的语法为 python2.7），但同时他们都有兼容性问题，并非所有三方包都可以导入
+> python 的 hook 方式来源于 jython 的跨语言支持，因此如果需要使用三方包，该三方包必须能通过 jython 解释及运行（jython 的语法为 python2.7），但同时他们都有兼容性问题，并非所有三方包都可以导入
 
 安装对应的 python 版本，创建虚拟环境，再用 pip 安装必要的三方包，在代码编辑器中将三方包所在的文件夹配置到 sys path，如 xxx/venv/lib/python2.7/site-packages
 
@@ -37,7 +37,7 @@ sys.path.append("xxx/venv/lib/python2.7/site-packages")
 
 右键请求找到解密按钮并点击，查看是否有报错
 
-# 国密算法无法使用 or PKCS7 不支持
+# jython 的 hook 方式里国密算法无法使用 or PKCS7 不支持
 
 [不要使用 orcale JDK/JRE 启动 Burp](https://github.com/outlaws-bai/Galaxy/wiki/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%94%A8-orcale-JDK-or-JRE-%E5%90%AF%E5%8A%A8-Burp)
 
