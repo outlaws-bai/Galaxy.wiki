@@ -37,7 +37,7 @@ sys.path.append("xxx/venv/lib/python2.7/site-packages")
 
 右键请求找到解密按钮并点击，查看是否有报错
 
-# jython 的 hook 方式里国密算法无法使用 or PKCS7 不支持
+# jython 的 hook 方式国密算法无法使用 or PKCS7 不支持
 
 [不要使用 orcale JDK/JRE 启动 Burp](https://github.com/outlaws-bai/Galaxy/wiki/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%94%A8-orcale-JDK-or-JRE-%E5%90%AF%E5%8A%A8-Burp)
 
@@ -50,3 +50,15 @@ sys.path.append("xxx/venv/lib/python2.7/site-packages")
 2. 项目的加解密三方库是使用的bouncycastle，如果它本身支持，你可以尝试用 jython 改写
 
 3. 也可以用 java 实现你需要的加解密算法，打成 jar 包后，放在Java environment(`Settings -> Extensions`)配置的文件夹内，就可以在 jython 的 hook 方式中引入其中的类
+
+# jython 的 hook 方式怎样联动 cdp，jsrpc，frida...
+
+**联动 cdp**：项目内置了 ws 客户端，可以看下方的具体实现摸索
+
+https://github.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/outer/CdpClient.java
+
+**联动 jsrpc**：看下方群里师傅的文章
+
+https://xz.aliyun.com/t/15252
+
+**联动 frida...**：其实和 jsrpc 类似，需要将这些工具的能力转换为 http 服务，然后在 hook 脚本中利用内置的 http 客户端去请求来联动
