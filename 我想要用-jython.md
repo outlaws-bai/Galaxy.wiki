@@ -11,6 +11,8 @@
 2. jython 本质上是一种跨语言的解决方案，你可能会踩到跨语言的坑，你必须有思考的能力以及一点点剖析并解决问题的耐心
 
 > 决定使用该方式的话，请先确认自己不是用的 orcale jdk 启动的 burp，[为什么不能用 orcale JDK or JRE 启动 Burp](https://github.com/outlaws-bai/Galaxy/wiki/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%94%A8-orcale-JDK-or-JRE-%E5%90%AF%E5%8A%A8-Burp)
+> 
+> 请在Burp的Java environment(Settings -> Extensions)配置一个文件夹，并将 jython-standalone-xxx.jar 放在该文件夹。[Download](https://www.jython.org/download)
 
 # 示例拆解
 
