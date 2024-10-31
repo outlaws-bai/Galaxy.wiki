@@ -51,7 +51,7 @@ sys.path.append("xxx/venv/lib/python2.7/site-packages")
 
 3. 也可以用 java 实现你需要的加解密算法，打成 jar 包后，放在Java environment(`Settings -> Extensions`)配置的文件夹内，就可以在 jython 的 hook 方式中引入其中的类
 
-# jython 的 hook 方式怎样联动 cdp，jsrpc，frida...
+# jython 的 hook 方式怎样联动 cdp、jsrpc、frida...
 
 **联动 cdp**：项目内置了 ws 客户端，可以看下方的具体实现摸索
 
