@@ -69,4 +69,4 @@ https://github.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/out
 
 java 必须要求 burp 用 jdk 启动，并且很多对象转换的问题，淘汰是必然的
 
-js 和 graalpy 是因为不同的跨语言方案最终都踩到了不同的坑，作者不想浪费太多的时间在这些上，因此仅保留了兼容性稍好的 jython，如果你认为这些比较好用，并且有做好踩坑的准备、更有思考的能力以及一点点剖析并解决问题的耐心，你可以修改 `build.gradle -> optionalHooker` 自行打包使用，并且此类 issue 作者不解决
+js 和 graalpy 是因为不同的跨语言方案最终都踩到了不同的坑，作者不想浪费太多的时间在这些上，因此仅保留了兼容性稍好的 jython 和更易理解的 http，如果你认为这些比较好用，并且有做好踩坑的准备、更有思考的能力以及一点点剖析并解决问题的耐心，你可以修改 `build.gradle -> optionalHooker` 自行打包使用，并且此类 issue 作者不解决
