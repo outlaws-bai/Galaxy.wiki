@@ -6,7 +6,7 @@
 
 在 orcale JDK/JRE 中，添加 bouncycastle 到 jce 要求 jar 包被签名，而 burp 的 jar 包没有被签名，这就导致添加失败，无法使用bouncycastle提供的加解密能力，通常表现出的问题是 PKCS7Padding 不支持，国密算法无法使用。
 
-而像 openjdk，aws jdk，Burp 自带 jre 等均移除了该限制，因此更推荐以这些作为启动 Burp 的java 环境。
+而像 openjdk，aws jdk，Burp 自带 jre 等均移除了该限制，因此更推荐以这些作为启动 Burp 的 java 环境。
 
 > 很明显，这并非本项目独有的问题，而是在所有想在 Burp 使用 JCE 提供的接口来加解密的插件都会遇到。
 
