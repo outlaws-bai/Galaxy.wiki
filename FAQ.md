@@ -53,7 +53,7 @@ sys.path.append("xxx/venv/lib/python2.7/site-packages")
 
 # jython 的 hook 方式怎样联动 jsrpc、frida、cdp...
 
-**联动 jsrpc**：看下方群里师傅的文章
+**联动 jsrpc**：可以看下 Catzilla 师傅的文章
 
 https://xz.aliyun.com/t/15252
 
