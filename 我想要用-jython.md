@@ -42,6 +42,8 @@
 3. 通过内置的 `aes`  解密函数，解密出被加密的原始数据。
 4. 更新请求对象。
 
+> 截图中的代码使用 java 写的，原理相似，不再复述
+
 ![image-20240730224247534](https://raw.githubusercontent.com/outlaws-bai/picture/main/image-20240730224247534.png)
 
 **hookRequestToServer**：
