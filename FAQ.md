@@ -18,17 +18,6 @@
 
 > 如果有必须使用本地环境的需求，请使用 http 的方案，它们会提供更具兼容性的跨语言方案
 
-# jython hooker 怎样载入三方包
-
-> python 的跨语言能力来源于 jython，因此如果需要使用三方包，该三方包必须能通过 jython 解释及运行（jython 的语法为 python2.7），但同时他们都有兼容性问题，并非所有三方包都可以导入
-
-安装对应的 python 版本，创建虚拟环境，再用 pip 安装必要的三方包，在代码编辑器中将三方包所在的文件夹配置到 sys path，如 xxx/venv/lib/python2.7/site-packages
-
-```python
-import sys
-sys.path.append("xxx/venv/lib/python2.7/site-packages")
-````
-
 # The result of using this request to execute the check expression is false...
 
 表达式是用来判断一个请求是否需要被处理，如果出现该情况请检查表达式。注意 request.host 的 value 不需要带端口。
@@ -74,3 +63,28 @@ http 相对于 grpc 更易理解、简单、且局限性更少，故而淘汰 gr
 js 和 graalpy 是因为不同的跨语言方案最终都踩到了不同的坑，作者不想浪费太多的时间在这些上，因此仅保留了兼容性稍好的 jython 和更易理解的 http，这两种方式作为彩蛋保留在源码中，如果你认为这些比较好用，并且有做好踩坑的准备、更有思考的能力以及一点点剖析并解决问题的耐心，你可以修改 `build.gradle -> optionalHooker` 自行打包使用，但此类 issue 作者不解决
 
 [我想要使用 js or graalpy](https://github.com/outlaws-bai/Galaxy/wiki/%E6%88%91%E6%83%B3%E8%A6%81%E7%94%A8-js-or-graalpy)
+
+# jython/graalpy hooker 怎样载入三方包
+
+> python 的 hook 方式来源于 jython/graalpy 的跨语言支持，因此如果需要使用三方包，该三方包必须能通过 jython/graalpy 解释及运行，而 jython 只支持到 python 2.7，graalpy 支持 python3.11。但同时他们都有兼容性问题，并非所有三方包都可以导入
+安装对应的 python 版本，创建虚拟环境，再用 pip 安装必要的三方包，在代码编辑器中将三方包所在的文件夹配置到 sys path，如 xxx/venv/lib/python2.7/site-packages
+
+```python
+import sys
+sys.path.append("xxx/venv/lib/python2.7/site-packages")
+````
+
+# js hooker 怎样载入三方包
+
+例如 `crypto-js`
+
+1. 保存 https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.js 为 crypto-js.js文件
+2. 在 js 引擎中执行 `load('xxx/crypto-js.js');` 即可加载该 js 文件，之后就可以使用其中的函数了
+
+```js
+// 加载
+load('xxx/crypto-js.js');              
+// 测试 crypto-js 是否可以正常工作
+var hash = CryptoJS.MD5("Message");
+console.log(hash.toString()); // 4c2a8fe7eaf24721cc7a9f0175115bd4       
+```
