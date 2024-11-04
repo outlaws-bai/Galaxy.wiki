@@ -38,7 +38,7 @@
 
 2. 项目的加解密三方库是使用的bouncycastle，如果它本身支持，你可以尝试用 jython 改写
 
-3. 也可以用 java 实现你需要的加解密算法，打成 jar 包后，放在Java environment(`Settings -> Extensions`)配置的文件夹内，就可以在 jython 的 hook 方式中引入其中的类
+3. 用 java 实现你需要的加解密算法，打成 jar 包后，放在Java environment(`Settings -> Extensions`)配置的文件夹内，就可以在 jython 的 hook 方式中引入其中的类
 
 # jython 的 hook 方式怎样联动 jsrpc、frida、cdp...
 
