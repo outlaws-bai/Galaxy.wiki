@@ -14,6 +14,12 @@
 > 
 > 请在Burp的Java environment(Settings -> Extensions)配置一个文件夹，并将 jython-standalone-xxx.jar 放在该文件夹。[Download](https://www.jython.org/download)
 
+# 在 jython 中打印日志
+
+```python
+log.info("request: {}", request)
+```
+
 # 示例拆解
 
 我们以靶场中的aes+rsa为例。启用方式见 https://github.com/outlaws-bai/GalaxyDemo
