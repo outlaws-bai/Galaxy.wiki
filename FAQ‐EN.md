@@ -1,6 +1,6 @@
 # I cannot see the jython hook.
 
-Please configure a folder in Burp's Java environment (Settings ->Extensions) and place jython-standalone xxx. jar in that folder.
+Please configure a folder in Burp's Java environment (Settings -> Extensions) and place jython-standalone-xxx.jar in that folder.
 
 # The result of using this request to execute the check expression is false.
 
