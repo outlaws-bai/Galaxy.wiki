@@ -24,9 +24,9 @@ And this plugin added 4 hooks to the process through Burp's' Montoya API ', maki
 
 I will name these four hooks as `hookRequestToBurp`，`hookRequestToServer`， `hookResponseToBurp`， `hookResponseToClient`
 
-These four hooks need to be implemented by you, and the project provides two ways for you to implement them：http（[preference](https://github.com/outlaws-bai/Galaxy/wiki/Detailed-Features/_edit#)）、 jython
+These four hooks need to be implemented by you, and the project provides two ways for you to implement them：http（preference）、 jython
 
-> If you cannot see the jython hook, Please configure a folder in Burp's Java environment (Settings ->Extensions) and place jython-standalone xxx. jar in that folder.
+> If you cannot see the jython hook, Please configure a folder in Burp's Java environment (Settings ->Extensions) and place jython-standalone-xxx.jar in that folder.
 
 **http**: You can implement an HTTP server in any language and implement four 'Hook interfaces' within it. Below is a Python implementation
 
