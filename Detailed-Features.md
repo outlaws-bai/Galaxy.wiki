@@ -53,7 +53,7 @@ https://github.com/outlaws-bai/Galaxy/tree/main/src/main/resources/examples/jyth
 
 ## Choose Hooker
 
-The first recommended hook method for the project is HTTP, which has lower requirements compared to Jython and is easier to understand. If you have some confidence in your coding ability, you can try Jython's method. It will definitely bring you unexpected surprises, but at the same time, you will also step into many pitfalls. Please choose carefully.
+The first recommended hook method for the project is HTTP, which has lower requirements compared to Jython and is easier to understand. If you have some confidence in your coding ability, you can try Jython's method. It will definitely bring you unexpected surprises, but at the same time, you will also step into many pitfalls. Please choose carefully. [I want use jython](https://github.com/outlaws-bai/Galaxy/wiki/I-Want-Use-Jython)
 
 ## How Test
 
