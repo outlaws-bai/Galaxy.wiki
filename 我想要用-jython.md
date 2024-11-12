@@ -10,6 +10,8 @@
 1. 项目内置的请求、响应、加解密工具类等对你来说都是黑盒，你必须对这些以及 jython 本身比较熟悉
 2. jython 本质上是一种跨语言的解决方案，你可能会踩到跨语言的坑，你必须有思考的能力以及一点点剖析并解决问题的耐心
 
+> 本项目关于 jython 的设计理念是让你以其作为粘合剂，调用项目内置的工具类完成加解密 or 验签，再更新请求 or 响应对象，其不是作为一个正常的 python 环境让你可以引入第三方包处理。如果你认为自己实现更好理解一些，可以使用 http 的 hook 方式。
+>
 > 决定使用该方式的话，请先确认自己不是用的 orcale jdk 启动的 burp，[为什么不能用 orcale JDK or JRE 启动 Burp](https://github.com/outlaws-bai/Galaxy/wiki/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%94%A8-orcale-JDK-or-JRE-%E5%90%AF%E5%8A%A8-Burp)
 > 
 > 请在Burp的Java environment(Settings -> Extensions)配置一个文件夹，并将 jython-standalone-xxx.jar 放在该文件夹。[Download](https://www.jython.org/download)
