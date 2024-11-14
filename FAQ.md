@@ -54,6 +54,62 @@ https://github.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/out
 
 https://github.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/outer/CdpClient.java
 
+# 怎么区分 Query、Form、FormData
+
+**Query**
+
+```
+GET /?id=1 HTTP/1.1
+Host: www.baidu.com
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Accept-Language: en-US;q=0.9,en;q=0.8
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.6533.100 Safari/537.36
+Connection: close
+Cache-Control: max-age=0
+
+
+```
+
+**Form**
+
+```
+POST / HTTP/1.1
+Host: www.baidu.com
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Accept-Language: en-US;q=0.9,en;q=0.8
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.6533.100 Safari/537.36
+Connection: close
+Cache-Control: max-age=0
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 4
+
+id=1
+```
+
+**FormData**
+
+```
+POST / HTTP/1.1
+Host: www.baidu.com
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Accept-Language: en-US;q=0.9,en;q=0.8
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.6533.100 Safari/537.36
+Connection: close
+Cache-Control: max-age=0
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary6vFUq2bgZwMqUgDb
+Content-Length: 134
+
+------WebKitFormBoundary6vFUq2bgZwMqUgDb
+Content-Disposition: form-data; name="id"
+
+1
+------WebKitFormBoundary6vFUq2bgZwMqUgDb--
+
+```
+
 # 原有 java、js、graalpy、grpc 的 hook方式为什么没了
 
 java 必须要求 burp 用 jdk 启动，并且很多对象转换的问题，淘汰是必然的
