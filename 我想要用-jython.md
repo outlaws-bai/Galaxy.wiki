@@ -170,7 +170,7 @@ response.getBody() -> String
 
 ```java
 response.setContent(byte[] content) -> void
-response.setContent(String body) -> void
+response.setBody(String body) -> void
 ```
 
 ### Headers/Query
@@ -327,4 +327,16 @@ HashUtil.calcToBase64(String algorithm, byte[] data) -> String
 MacUtil.calc(String algorithm, byte[] data, byte[] secret) -> byte[]
 MacUtil.calcToHex(String algorithm, byte[] data, byte[] secret) -> String
 MacUtil.calcToBase64(String algorithm, byte[] data, byte[] secret) -> String
+```
+
+### SignUtil
+
+> 数字签名工具类。[SignUtil.java](https://github1s.com/outlaws-bai/Galaxy/blob/main/src/main/java/org/m2sec/core/utils/SignUtil.java)
+>
+> 项目中mac计算使用java中的bouncycastle，具体的algorithm可查询官方文档
+
+```java
+SignUtil.sign(String algorithm, byte[] data, byte[] privateKey) -> byte[]
+SignUtil.signToHex(String algorithm, byte[] data, byte[] privateKey) -> String
+SignUtil.signToBase64(String algorithm, byte[] data, byte[] privateKey) -> String
 ```
