@@ -12,6 +12,8 @@
 
 - 缺少jython：请在Burp的Java environment(`Settings -> Extensions`)配置一个文件夹，并将 `jython-standalone-xxx.jar` 放在该文件夹。[Download](https://www.jython.org/download)
 
+> 如果还是没看到，重新导入下插件
+
 # 本地能运行的代码在插件中不能运行
 
 **python**：使用 jython支持 python 代码的运行，和你本地环境有差异或存在兼容性问题
