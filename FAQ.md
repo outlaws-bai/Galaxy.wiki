@@ -155,6 +155,14 @@ console.log(hash.toString()); // 4c2a8fe7eaf24721cc7a9f0175115bd4
 
 # jython 中可使用的模块
 
+```python
+import sys
+
+for module in sys.builtin_module_names:
+    print(module)
+```
+
+output
 ```
 struct
 jarray
