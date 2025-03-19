@@ -2,7 +2,7 @@ js 和 graalpy 是因为不同的跨语言方案最终都踩到了不同的坑�
 
 **已知问题**
 
-- graaljs 中没有可以将中文转为 byte[] 的方法
+- graaljs 在处理中文 byte[], 中文字符串存在问题
 - graaljs 不支持多线程同时使用，这会导致使用 intruder 不能用多线程 以及 同时多个请求通过 burp 代理会解密失败
 
 其余想说的和 [我想要用 jython](https://github.com/outlaws-bai/Galaxy/wiki/%E6%88%91%E6%83%B3%E8%A6%81%E7%94%A8-jython) 中的内容相同，不再复述，祝好。
